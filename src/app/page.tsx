@@ -14,6 +14,13 @@ import { FaSquareInstagram } from "react-icons/fa6";
 import { IoMail } from "react-icons/io5";
 import { SiZenn } from "react-icons/si";
 import { FaRegHandPointUp } from "react-icons/fa6";
+import { portfoliosdata } from "@/data/portfoliosData";
+
+const totalProjects = portfoliosdata.length;
+const activeProjects = portfoliosdata.filter(
+  (p) => p.status === "ongoing" || p.status === "operating"
+).length;
+const otherProjects = totalProjects - activeProjects;
 
 const texts = [
   "Hi, I'm Hii.",
@@ -146,7 +153,8 @@ export default function Home() {
             <h2 className=" border-b border-stone-200 pb-1">PORTFOLIO</h2>
             <div className="mt-4">
               <p>
-                16 Projects <br />2 active / 14 completed or paused
+                {totalProjects} Projects <br />
+                {activeProjects} active / {otherProjects} completed or paused
               </p>
               <div className=" mt-6 flex justify-center">
                 <NextLink href="/portfolio">

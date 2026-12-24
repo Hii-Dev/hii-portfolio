@@ -2,6 +2,29 @@ import type { PortfolioData } from "@/types/PortfolioStatus";
 
 export const portfoliosdata: PortfolioData[] = [
   {
+    id: "shikaku-platform",
+    title: "資格勉強プラットフォーム",
+    url: "https://shikaku-platform-nine.vercel.app/",
+    status: "operating",
+    imageUrl: "/noimg-hiidev.svg",
+    description: `資格取得を目指す人のための学習プラットフォームです。学習時間の記録、選択式の問題演習や模擬試験、タイマーで学習時間を自動記録する勉強ルーム、タイムライン、学習時間ランキングなどの機能があります。ゲストモードもあり、登録なしで試せます。`,
+  },
+  {
+    id: "shikaku-platform-train",
+    title: "資格勉強 in 電車！",
+    url: "https://shikaku-platform-train.vercel.app/",
+    status: "ongoing",
+    imageUrl: "/noimg-hiidev.svg",
+    description: `通勤・通学中の電車内で資格勉強ができるアプリです。乗車する区間の所要時間と資格を選ぶと、その時間に収まる問題セットが出題され、解答のたびに解説を確認できます。アカウントは「資格勉強プラットフォーム」と共通です。`,
+  },
+  {
+    id: "shikaku-platform-admin",
+    title: "資格プラットフォーム管理システム",
+    status: "ongoing",
+    imageUrl: "/noimg-hiidev.svg",
+    description: `「資格勉強プラットフォーム」の運営者向け管理システムです。管理者のみがログインして利用する非公開のシステムのため、リンクは掲載していません。`,
+  },
+  {
     id: "mbapp",
     title: "メッセージボードアプリ",
     url: "https://messageboard-pj.netlify.app/",
@@ -29,7 +52,7 @@ export const portfoliosdata: PortfolioData[] = [
     title: "Yoji Zougo",
     url: "https://yoji-zougo.vercel.app/",
     period: "2025年12月～",
-    status: "ongoing",
+    status: "paused",
     imageUrl: "/NewYoji-hiidev.png",
     description: `以前開発した"yojijyukugo"をベースに生まれ変わった、四字熟語の造語サービス`,
     techStackTag: ["TypeScript", "Next.js", "TailwindCSS", "node.js"],
@@ -37,7 +60,6 @@ export const portfoliosdata: PortfolioData[] = [
   {
     id: "notebot",
     title: "noteBot",
-    url: "https://github.com/CA01971020/note_bot",
     period: "2025年12月",
     status: "paused",
     imageUrl: "/notebot-hiidev.png",
@@ -107,7 +129,7 @@ export const portfoliosdata: PortfolioData[] = [
   {
     id: "hii-dev",
     title: "hii-dev",
-    url: "https://github.com/CA01971020/hii-dev",
+    url: "https://github.com/Hii-Dev/hii-dev",
     period: "2025年4月～",
     status: "completed",
     imageUrl: "/hiidev.svg",
@@ -117,17 +139,15 @@ export const portfoliosdata: PortfolioData[] = [
   {
     id: "simplediary",
     title: "simple-diary",
-    url: "https://simple-diary.streamlit.app/",
     period: "2025年1月～2025年2月",
     status: "paused",
     imageUrl: "/sds-hiidev.svg",
-    description: `FastAPIの勉強で作成したWEBアプリです。streamlitの起動に時間が掛かる場合があります。`,
+    description: `FastAPIの勉強で作成したWEBアプリです。Streamlitも使用しました。`,
     techStackTag: ["Python", "FastAPI", "Streamlit", "Figma"],
   },
   {
     id: "nwag",
     title: "不正解がないクイズゲーム",
-    url: "https://no-wrong-answer-quiz-game.vercel.app/",
     period: "2025年1月～2025年2月",
     status: "paused",
     imageUrl: "/nwaq-hiidev.svg",
@@ -137,7 +157,6 @@ export const portfoliosdata: PortfolioData[] = [
   {
     id: "realdaily",
     title: "リアルデイリー",
-    url: "https://realdaily.vercel.app/",
     period: "2024年9月～2025年1月",
     status: "paused",
     imageUrl: "/realdaily-hiidev.svg",
@@ -164,7 +183,7 @@ export const portfoliosdata: PortfolioData[] = [
   {
     id: "hii-site",
     title: "hii-site(旧サイト)",
-    url: "https://github.com/CA01971020/hii-site",
+    url: "https://github.com/Hii-Dev/hii-site",
     period: "2024年6月～2025年5月",
     status: "paused",
     imageUrl: "/hiisite-hiidev.svg",

@@ -1,5 +1,5 @@
 import { portfoliosdata } from "@/data/portfoliosData";
-import { PortfolioCard } from "@/components/ui/PortfolioCard";
+import PortfolioList from "@/components/PortfolioList";
 import Footer from "@/components/footer";
 
 export default function Portfolios() {
@@ -7,20 +7,7 @@ export default function Portfolios() {
     <div className=" relative top-32 animate-fade-in">
       <h1 className="relative text-center">Portfolios</h1>
 
-      <div className="mt-16 mr-4 ml-4 grid gap-y-20 lg:grid-cols-2 lg:gap-y-10 lg:gap-x-5 xl:grid-cols-3">
-        {portfoliosdata.map((portfolio) => (
-          <PortfolioCard
-            key={portfolio.id}
-            title={portfolio.title}
-            period={portfolio.period}
-            url={portfolio.url}
-            imageUrl={portfolio.imageUrl}
-            description={portfolio.description}
-            techStackTag={portfolio.techStackTag}
-            status={portfolio.status}
-          />
-        ))}
-      </div>
+      <PortfolioList items={portfoliosdata} />
 
       <div className="relative mt-20 pb-16">
         <Footer />

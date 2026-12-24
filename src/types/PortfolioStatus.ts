@@ -1,4 +1,4 @@
-export type PortfolioStatus = "ongoing" | "completed" | "paused";
+export type PortfolioStatus = "ongoing" | "operating" | "completed" | "paused";
 
 export type PortfolioData = {
   id: string;
