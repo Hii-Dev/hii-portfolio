@@ -5,6 +5,7 @@ export type PortfolioData = {
   title: string;
   period?: string;
   url?: string;
+  githubUrl?: string;
   imageUrl?: string;
   description: string;
   techStackTag?: string[];

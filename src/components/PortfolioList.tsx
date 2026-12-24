@@ -1,6 +1,7 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
+import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { PortfolioCard } from "@/components/ui/PortfolioCard";
 import type { PortfolioData, PortfolioStatus } from "@/types/PortfolioStatus";
 
@@ -26,10 +27,14 @@ const chipActive = "border-stone-700 bg-stone-700 text-white";
 const chipInactive =
   "border-stone-300 bg-white text-stone-600 hover:bg-stone-100";
 
+// 注目セクション内の表示順：運営中 → 開発中 → 公開中
+const FEATURED_ORDER: PortfolioStatus[] = ["operating", "ongoing", "completed"];
+
 const toCardProps = (p: PortfolioData) => ({
   title: p.title,
   period: p.period,
   url: p.url,
+  githubUrl: p.githubUrl,
   imageUrl: p.imageUrl,
   description: p.description,
   techStackTag: p.techStackTag,
@@ -37,8 +42,31 @@ const toCardProps = (p: PortfolioData) => ({
 });
 
 export default function PortfolioList({ items }: { items: PortfolioData[] }) {
-  const [status, setStatus] = useState<StatusFilter>("all");
-  const [tag, setTag] = useState<string | null>(null);
+  const router = useRouter();
+  const pathname = usePathname();
+  const searchParams = useSearchParams();
+
+  const rawStatus = searchParams.get("status");
+  const status: StatusFilter = STATUS_TABS.some((t) => t.value === rawStatus)
+    ? (rawStatus as StatusFilter)
+    : "all";
+
+  const rawTag = searchParams.get("tag");
+  const tag =
+    rawTag && items.some((i) => i.techStackTag?.includes(rawTag))
+      ? rawTag
+      : null;
+
+  // 絞り込み状態を URL（?status=...&tag=...）に反映する
+  const updateFilter = (nextStatus: StatusFilter, nextTag: string | null) => {
+    const params = new URLSearchParams();
+    if (nextStatus !== "all") params.set("status", nextStatus);
+    if (nextTag) params.set("tag", nextTag);
+    const query = params.toString();
+    router.replace(query ? `${pathname}?${query}` : pathname, {
+      scroll: false,
+    });
+  };
 
   const statusCounts = useMemo(() => {
     const counts: Record<StatusFilter, number> = {
@@ -68,6 +96,9 @@ export default function PortfolioList({ items }: { items: PortfolioData[] }) {
       .map(([name]) => name);
   }, [items]);
 
+  // URL で指定されたタグが上位に無くても、選択中として表示する
+  const tagChips = tag && !topTags.includes(tag) ? [...topTags, tag] : topTags;
+
   const filtered = items.filter(
     (item) =>
       (status === "all" || getStatus(item) === status) &&
@@ -75,7 +106,13 @@ export default function PortfolioList({ items }: { items: PortfolioData[] }) {
   );
 
   // 開発中・公開中を「注目」、それ以外を「過去の作品」として分ける
-  const featuredItems = filtered.filter((i) => getStatus(i) !== "paused");
+  const featuredItems = filtered
+    .filter((i) => getStatus(i) !== "paused")
+    .sort(
+      (a, b) =>
+        FEATURED_ORDER.indexOf(getStatus(a)) -
+        FEATURED_ORDER.indexOf(getStatus(b)),
+    );
   const pastItems = filtered.filter((i) => getStatus(i) === "paused");
 
   return (
@@ -91,7 +128,7 @@ export default function PortfolioList({ items }: { items: PortfolioData[] }) {
               key={value}
               type="button"
               aria-pressed={status === value}
-              onClick={() => setStatus(value)}
+              onClick={() => updateFilter(value, tag)}
               className={`${chipBase} ${
                 status === value ? chipActive : chipInactive
               }`}
@@ -109,12 +146,12 @@ export default function PortfolioList({ items }: { items: PortfolioData[] }) {
           aria-label="技術で絞り込み"
           className="flex flex-wrap justify-center gap-2"
         >
-          {topTags.map((name) => (
+          {tagChips.map((name) => (
             <button
               key={name}
               type="button"
               aria-pressed={tag === name}
-              onClick={() => setTag(tag === name ? null : name)}
+              onClick={() => updateFilter(status, tag === name ? null : name)}
               className={`${chipBase} text-xs ${
                 tag === name ? chipActive : chipInactive
               }`}
@@ -170,8 +207,7 @@ export default function PortfolioList({ items }: { items: PortfolioData[] }) {
           <button
             type="button"
             onClick={() => {
-              setStatus("all");
-              setTag(null);
+              updateFilter("all", null);
             }}
             className="mt-3 text-sm text-sky-600 underline"
           >

@@ -165,7 +165,8 @@ export const portfoliosdata: PortfolioData[] = [
   {
     id: "hii-dev",
     title: "hii-dev",
-    url: "https://github.com/Hii-Dev/hii-dev",
+    url: "https://hii-dev.vercel.app/",
+    githubUrl: "https://github.com/Hii-Dev/hii-dev",
     period: "2025年4月～",
     status: "completed",
     imageUrl: "/hiidev.svg",

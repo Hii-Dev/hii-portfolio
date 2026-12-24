@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import { FiExternalLink } from "react-icons/fi";
+import { FaGithub } from "react-icons/fa6";
 import type { PortfolioStatus } from "@/types/PortfolioStatus";
 
 const MAX_TAGS = 5;
@@ -12,6 +13,7 @@ type PortfolioCardProps = {
   title: string;
   period?: string;
   url?: string;
+  githubUrl?: string;
   imageUrl?: string;
   description: string;
   techStackTag?: string[];
@@ -23,6 +25,7 @@ export const PortfolioCard: React.FC<PortfolioCardProps> = ({
   title,
   period,
   url,
+  githubUrl,
   imageUrl,
   description,
   techStackTag,
@@ -77,8 +80,7 @@ export const PortfolioCard: React.FC<PortfolioCardProps> = ({
     <article
       className={`
         group relative flex h-full flex-col
-        rounded-2xl border border-stone-200
-        bg-white p-4
+        rounded-2xl border border-stone-200 bg-white p-4
         transition-all duration-300
         hover:-translate-y-1 hover:shadow-lg
         ${featured ? "md:flex-row md:gap-6 md:p-6 shadow-md" : ""}
@@ -166,28 +168,46 @@ export const PortfolioCard: React.FC<PortfolioCardProps> = ({
           </button>
         )}
 
-        {/* tech stack */}
-        {visibleTags.length > 0 && (
-          <div className="mt-auto flex flex-wrap gap-2 pt-4">
-            {visibleTags.map((tag) => (
-              <span
-                key={tag}
-                className="
+        <div className="mt-auto pt-4">
+          {/* tech stack */}
+          {visibleTags.length > 0 && (
+            <div className="flex flex-wrap gap-2">
+              {visibleTags.map((tag) => (
+                <span
+                  key={tag}
+                  className="
                 rounded-full border border-stone-300
                 bg-stone-100 px-2 py-0.5
                 text-xs text-stone-600
               "
-              >
-                {tag}
-              </span>
-            ))}
-            {hiddenTagCount > 0 && (
-              <span className="rounded-full px-1 py-0.5 text-xs text-stone-400">
-                +{hiddenTagCount}
-              </span>
-            )}
-          </div>
-        )}
+                >
+                  {tag}
+                </span>
+              ))}
+              {hiddenTagCount > 0 && (
+                <span className="rounded-full px-1 py-0.5 text-xs text-stone-400">
+                  +{hiddenTagCount}
+                </span>
+              )}
+            </div>
+          )}
+
+          {/* github */}
+          {githubUrl && (
+            <a
+              href={githubUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${title} のGitHubリポジトリを開く`}
+              className={`relative z-10 inline-flex items-center gap-1.5 text-xs text-stone-500 hover:text-stone-800 ${
+                visibleTags.length > 0 ? "mt-3" : ""
+              }`}
+            >
+              <FaGithub aria-hidden="true" className="h-4 w-4" />
+              GitHub
+            </a>
+          )}
+        </div>
       </div>
 
       {/* link underline */}
